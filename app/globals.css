@@ -1,0 +1,126 @@
+/* Reset + Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Montserrat', 'Poppins', sans-serif; /* punchy, modern font */
+  background:
+    /* Horizon with uneven blending, moved lower */
+    linear-gradient(
+      to top,
+      transparent 0%,
+      rgba(255, 255, 255, 0.06) 35%,   /* quick bottom fade */
+      rgba(255, 255, 255, 0.18) 42%,   /* brighter just below center */
+      rgba(255, 255, 255, 0.28) 46%,   /* peak brightness (the horizon line) */
+      rgba(255, 255, 255, 0.16) 54%,   /* slow, soft fade upward */
+      rgba(255, 255, 255, 0.08) 65%,
+      transparent 80%
+    ) 0 90% / 100% 60% no-repeat,
+
+    /* Bottom-right oval glow */
+    radial-gradient(
+      ellipse at 85% 85%,
+      rgba(255, 255, 255, 0.24) 0%,
+      transparent 55%
+    ),
+
+    /* Main background */
+    radial-gradient(
+      circle at 80% 80%, /* bottom-right highlight */
+      #0f3380,
+      #102a72 80%
+    );
+
+  background-blend-mode: screen, lighten, normal;
+  background-color: #0f3380; /* fallback deep navy */
+  color: white; /* soft grey text */
+}
+
+a {
+  color: white; /* default link color */
+}
+
+a:visited {
+  color: white; /* keep visited links the same color */
+}
+
+
+
+
+/* Layout */
+.navbar {
+  background: transparent;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  /* Gradient border with glow */
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.6),
+    rgba(160, 200, 255, 0.4),
+    rgba(255, 255, 255, 0.6)
+  ) 1;
+  box-shadow: 0 1px 6px rgba(200, 220, 255, 0.25); /* soft glow under border */
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: left;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.nav-container.reduced-gap {
+  justify-content: space-around; /* moves right items closer to center */
+  gap: 2rem; /* optional fine-tuning */
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white; /* soft grey for logo */
+  letter-spacing: 3px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white; /* soft grey links */
+  font-weight: 600;
+  transition: color 0.2s ease-in-out;
+}
+
+.nav-links a:hover {
+  color: #53248ab9; /* deep rich blue hover */
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.footer {
+  background-color: #1a1d23;
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid #2f353e;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  color: #b0b5c1; /* slightly darker grey for footer text */
+}
+
+
